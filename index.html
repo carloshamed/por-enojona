@@ -1,0 +1,206 @@
+<html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta para mi princesa Jelly</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #fff0f5, #ffd6eb);
+    }
+
+    /* Fondo con corazones */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center;
+      background-size: cover;
+      animation: floatHearts 10s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatHearts {
+      0% { transform: translateY(100vh) scale(0.5); }
+      100% { transform: translateY(-10vh) scale(1); }
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 400px;
+      height: 300px;
+      margin: 0 auto;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      background-color: #ff9aa2;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 1s;
+      transform-style: preserve-3d;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background-color: #ffc0cb;
+      border-bottom: 2px solid #e88;
+      transform-origin: top;
+      transform: rotateX(0deg);
+      transition: transform 1s;
+      z-index: 2;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(-180deg);
+    }
+
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      padding: 25px;
+      box-sizing: border-box;
+      transform: translateY(0);
+      opacity: 0;
+      transition: all 1s ease;
+      z-index: 1;
+      border-radius: 10px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+      overflow-y: auto;
+    }
+
+    .letter.show {
+      transform: translateY(-100%);
+      opacity: 1;
+      animation: glow 1.5s ease-in-out;
+    }
+
+    .letter p {
+      font-size: 16px;
+      color: #333;
+      white-space: pre-line;
+    }
+
+    .letter h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #d6336c;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 5px #ff8eb8; }
+      50% { box-shadow: 0 0 20px #ff8eb8; }
+      100% { box-shadow: 0 0 5px #ff8eb8; }
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .envelope-container {
+        width: 95%;
+        height: 260px;
+      }
+
+      .letter p {
+        font-size: 15px;
+      }
+
+      .letter h3 {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🎵 Música de fondo -->
+<audio autoplay loop>
+  <!-- 🔁 Cambia esta URL por tu archivo MP3 directo de Sleep Walk -->
+  <source src="URL_DE_SLEEP_WALK.mp3" type="audio/mp3">
+  Tu navegador no soporta audio.
+</audio>
+
+<!-- 💖 Corazones animados -->
+<div class="hearts">
+  <script>
+    for (let i = 0; i < 20; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+      heart.style.animationDelay = (Math.random() * 10) + "s";
+      document.querySelector(".hearts").appendChild(heart);
+    }
+  </script>
+</div>
+
+<!-- 💌 Sobre interactivo -->
+<div class="envelope-container" onclick="toggleEnvelope()">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter" id="letter">
+      <h3>Para: Mi princesa jelly</h3>
+      <p>
+De: Daniel
+
+Hola bella princesa, te escribo esta pequeña carta virtual para disculparme, te quiero mucho y siento hacerte enojar tanto, te espero más tarde para pasar una increíble noche tratando de sobrevivir 99 noches, de ante mano muchas gracias. Loviu baby 💖
+
+Posdata: cómo quisiera tenerte cerca para quitarte el enojo de otra forma.
+Besos 😘
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  let isOpen = false;
+
+  function toggleEnvelope() {
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+
+    isOpen = !isOpen;
+
+    if (isOpen) {
+      envelope.classList.add('open');
+      setTimeout(() => {
+        letter.classList.add('show');
+      }, 1000);
+    } else {
+      letter.classList.remove('show');
+      envelope.classList.remove('open');
+    }
+  }
+</script>
+
+</body>
+</html>
